@@ -4,7 +4,8 @@
 2. **Mobile-first CSS:** Starts with narrow-screen styles and adds enhancements as space grows, prioritising essential content and keeping responsive rules simpler.
 3. **prefers-reduced-motion:** Some users experience discomfort from motion; this preference lets a site remove or reduce non-essential animation.
 
-## My implementation notes
-- Breakpoints and changes:
-- Reduced-motion behaviour tested:
-- Testing performed:
+## Implementation notes
+
+The Orbit landing page with transitions, animations, responsive styles and motion preferences.
+
+Transforms and opacity can often be animated without recalculating page layout. At 360px navigation wraps, at 768px it sits in one row, and at 1280px the card area is capped. Confirm these views in device mode.

@@ -4,7 +4,6 @@
 2. **How is the screen chosen?** Track the current screen/app state and toggle a hidden class so only that screen is visible.
 3. **One listener on options container:** Event delegation handles all option buttons, including recreated buttons, with one listener and less repeated setup.
 
-## My implementation notes
-- Timer cleanup approach:
-- Difficulty/streak/sound feature:
-- Testing performed:
+## Implementation notes
+
+A timed quiz with difficulty, streak scoring, emoji selection and a leaderboard.

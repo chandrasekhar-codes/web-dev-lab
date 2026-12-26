@@ -4,8 +4,6 @@
 2. **Why check response.ok?** fetch() can resolve even for HTTP errors such as 404. response.ok indicates a successful 200–299 status before treating the body as success data.
 3. **Network tab:** Shows requests and responses, including URL, method, status, timing, transferred size, headers and response data.
 
-## Required observations
-- Fields used from the Pokémon JSON:
-- Network status/size/time:
-- Concurrent vs sequential timing:
-- Testing performed:
+## Implementation notes
+
+Pokémon search and browsing, city weather forecasts and request timing.

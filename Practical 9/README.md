@@ -13,3 +13,6 @@ The function accepts POST only, validates messages up to 500 characters, reads i
 After deploying and testing, add real desktop/mobile screenshots, a chat screenshot and a one-minute screen recording to `outputs/`. Do not include secrets.
 ## Local tests
 Run `npm test` from this folder with Node.js 18 or newer. The tests use a simulated response and do not require an API key. See `outputs/test-results.md` for the recorded local run.
+
+## Study tasks
+The capstone extends the Practical 5 to-do app with a study task panel and quick-reply suggestions in the chat widget. A public deployment and screenshots are still pending.

@@ -1,1 +1,130 @@
-const questions=[["Which language structures a web page?",["HTML","CSS","SQL","Python"],0],["Which CSS property changes text colour?",["font-style","color","background","display"],1],["Which keyword declares a block-scoped variable?",["var","let","static","define"],1],["Which method selects the first matching element?",["querySelector","getElementByIdAll","selectOne","findElement"],0],["What does CSS Flexbox mainly help with?",["Database queries","One-dimensional layout","Image editing","Routing"],1],["Which event fires when a form is submitted?",["load","hover","submit","resize"],2],["Which stores data in the browser?",["localStorage","console.log","fetch","alert"],0],["What does JSON.parse do?",["Creates HTML","Converts JSON text to a value","Sends a request","Styles an element"],1]];const $=s=>document.querySelector(s);let index=0,score=0,locked=false,timer=null,seconds=15,playerEmoji="";const screens=["#start-screen","#quiz-screen","#result-screen"];function show(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));}function stopTimer(){if(timer!==null)clearInterval(timer);timer=null;}function startTimer(){stopTimer();seconds=15;$("#time").textContent=seconds;$("#time-bar").style.width="100%";timer=setInterval(()=>{seconds--;$("#time").textContent=seconds;$("#time-bar").style.width=(seconds/15*100)+"%";if(seconds<=0){stopTimer();lockAnswer(-1);}},1000);}function drawQuestion(){locked=false;const [q,opts]=questions[index];$("#progress").textContent="Q"+(index+1)+"/"+questions.length;$("#question").textContent=q;$("#options").replaceChildren();opts.forEach((option,i)=>{const b=document.createElement("button");b.className="option";b.textContent=(i+1)+". "+option;b.dataset.index=i;$("#options").append(b);});startTimer();}function lockAnswer(choice){if(locked)return;locked=true;stopTimer();const correct=questions[index][2];const buttons=[...document.querySelectorAll(".option")];buttons[correct].classList.add("correct");if(choice===correct)score+=10+seconds;else if(choice>=0)buttons[choice].classList.add("wrong");setTimeout(()=>{index++;if(index<questions.length)drawQuestion();else finish();},1000);}function finish(){stopTimer();$("#score").textContent=score;show("#result-screen");renderBoard();}function renderBoard(){const board=$("#leaderboard");board.replaceChildren();const scores=JSON.parse(localStorage.getItem("p6-leaderboard:v1")||"[]").sort((a,b)=>b.score-a.score).slice(0,5);scores.forEach((item,i)=>{const li=document.createElement("li");li.textContent=(["🥇","🥈","🥉"][i]||"")+" "+item.name+" — "+item.score;board.append(li);});}$("#start").addEventListener("click",()=>{index=0;score=0;show("#quiz-screen");drawQuestion();});$("#options").addEventListener("click",e=>{const b=e.target.closest("[data-index]");if(b)lockAnswer(Number(b.dataset.index));});document.addEventListener("keydown",e=>{if(!$("#quiz-screen").classList.contains("hidden")&&["1","2","3","4"].includes(e.key))lockAnswer(Number(e.key)-1);if(e.key==="Escape")$("#emoji-panel").classList.add("hidden");});$("#save-score").addEventListener("submit",e=>{e.preventDefault();const name=$("#player-name").value.trim()+playerEmoji;if(!name)return;const scores=JSON.parse(localStorage.getItem("p6-leaderboard:v1")||"[]");scores.push({name,score});localStorage.setItem("p6-leaderboard:v1",JSON.stringify(scores));$("#player-name").value="";renderBoard();});$("#again").addEventListener("click",()=>{index=0;score=0;show("#start-screen");});const emojiData={Faces:[["smile","😀"],["joy","😂"],["cool","😎"],["think","🤔"],["star eyes","🤩"]],Animals:[["cat","🐱"],["dog","🐶"],["fox","🦊"],["panda","🐼"]],Food:[["pizza","🍕"],["coffee","☕"],["apple","🍎"],["cake","🍰"]]};let category="Faces";function renderEmoji(){const q=$("#emoji-search").value.toLowerCase();$("#emoji-list").replaceChildren();emojiData[category].filter(x=>x[0].includes(q)).forEach(([name,char])=>{const b=document.createElement("button");b.textContent=char;b.title=name;b.addEventListener("click",()=>{$("#player-name").value+=$("#player-name").value?char:char;playerEmoji+=char;$("#emoji-panel").classList.add("hidden");});$("#emoji-list").append(b);});}$("#emoji-toggle").addEventListener("click",()=>{$("#emoji-panel").classList.toggle("hidden");renderEmoji();});$("#emoji-tabs").addEventListener("click",e=>{if(e.target.dataset.cat){category=e.target.dataset.cat;renderEmoji();}});$("#emoji-search").addEventListener("input",renderEmoji);document.addEventListener("click",e=>{if(!e.target.closest(".emoji-box"))$("#emoji-panel").classList.add("hidden");});renderBoard();
+import { questions } from './questions.js';
+const $ = s => document.querySelector(s);
+const screens = ['#start-screen', '#quiz-screen', '#result-screen'];
+let index = 0, score = 0, streak = 0, locked = false, timer = null, seconds = 15, limit = 15;
+function show(id) { screens.forEach(s => $(s).classList.toggle('hidden', s !== id)); }
+function stopTimer() { clearInterval(timer); timer = null; }
+function startTimer() {
+  stopTimer();
+  seconds = limit;
+  $('#time').textContent = seconds;
+  $('#time-bar').style.width = '100%';
+  timer = setInterval(() => {
+    seconds--;
+    $('#time').textContent = seconds;
+    $('#time-bar').style.width = (seconds / limit * 100) + '%';
+    if (seconds <= 0) lockAnswer(-1);
+  }, 1000);
+}
+function feedback(correct) {
+  if (!$('#sound').checked) return;
+  navigator.vibrate?.(correct ? 40 : [70, 50, 70]);
+  try {
+    const context = new AudioContext();
+    const tone = context.createOscillator();
+    const gain = context.createGain();
+    tone.frequency.value = correct ? 660 : 330;
+    gain.gain.value = 0.035;
+    tone.connect(gain).connect(context.destination);
+    tone.start();
+    tone.stop(context.currentTime + 0.12);
+    tone.onended = () => context.close();
+  } catch {}
+}
+function drawQuestion() {
+  locked = false;
+  const { text: question, options } = questions[index];
+  $('#progress').textContent = 'Q' + (index + 1) + '/' + questions.length + ' · Streak ' + streak;
+  $('#question').textContent = question;
+  $('#options').replaceChildren();
+  options.forEach((option, i) => {
+    const button = document.createElement('button');
+    button.className = 'option';
+    button.textContent = (i + 1) + '. ' + option;
+    button.dataset.index = i;
+    $('#options').append(button);
+  });
+  startTimer();
+}
+function lockAnswer(choice) {
+  if (locked) return;
+  locked = true;
+  stopTimer();
+  const correct = questions[index].correct;
+  const buttons = [...document.querySelectorAll('.option')];
+  buttons.forEach(b => { b.disabled = true; });
+  buttons[correct].classList.add('correct');
+  if (choice === correct) { streak++; score += (10 + seconds) * (streak >= 3 ? 2 : 1); }
+  else { streak = 0; if (choice >= 0) buttons[choice].classList.add('wrong'); }
+  feedback(choice === correct);
+  setTimeout(() => {
+    index++;
+    if (index < questions.length) drawQuestion();
+    else { $('#score').textContent = score; show('#result-screen'); renderBoard(); }
+  }, 900);
+}
+const key = 'p6-leaderboard:v1';
+function readScores() {
+  try { const data = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(data) ? data : []; }
+  catch { return []; }
+}
+let currentId = '';
+function renderBoard() {
+  const board = $('#leaderboard');
+  board.replaceChildren();
+  readScores().sort((a,b) => b.score - a.score).slice(0,5).forEach((item,i) => {
+    const li = document.createElement('li');
+    li.textContent = ([ '🥇', '🥈', '🥉' ][i] || '') + ' ' + item.name + ' — ' + item.score;
+    if (item.id === currentId) li.classList.add('current-player');
+    board.append(li);
+  });
+}
+$('#start').addEventListener('click', () => {
+  index = 0; score = 0; streak = 0; currentId = '';
+  limit = Number($('#difficulty').value);
+  show('#quiz-screen'); drawQuestion();
+});
+$('#options').addEventListener('click', e => {
+  const b = e.target.closest('[data-index]');
+  if (b) lockAnswer(Number(b.dataset.index));
+});
+document.addEventListener('keydown', e => {
+  if (!$('#quiz-screen').classList.contains('hidden') && ['1','2','3','4'].includes(e.key)) lockAnswer(Number(e.key)-1);
+  if (e.key === 'Escape') $('#emoji-panel').classList.add('hidden');
+});
+$('#save-score').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#player-name').value.trim();
+  if (!name || currentId) return;
+  currentId = Date.now() + '-' + Math.random();
+  const scores = readScores();
+  scores.push({ id: currentId, name, score });
+  try { localStorage.setItem(key, JSON.stringify(scores.sort((a,b)=>b.score-a.score).slice(0,5))); } catch {}
+  $('#player-name').value = '';
+  renderBoard();
+});
+$('#again').addEventListener('click', () => { stopTimer(); show('#start-screen'); });
+const emojiData = {
+  Faces: [['smile','😀'],['joy','😂'],['cool','😎'],['think','🤔'],['star eyes','🤩']],
+  Animals: [['cat','🐱'],['dog','🐶'],['fox','🦊'],['panda','🐼']],
+  Food: [['pizza','🍕'],['coffee','☕'],['apple','🍎'],['cake','🍰']]
+};
+let category = 'Faces';
+function renderEmoji() {
+  const q = $('#emoji-search').value.toLowerCase();
+  $('#emoji-list').replaceChildren();
+  emojiData[category].filter(([name]) => name.includes(q)).forEach(([name, char]) => {
+    const button = document.createElement('button');
+    button.textContent = char; button.title = name; button.type = 'button';
+    button.addEventListener('click', () => {
+      $('#player-name').value = ($('#player-name').value + char).slice(0,18);
+      $('#emoji-panel').classList.add('hidden');
+    });
+    $('#emoji-list').append(button);
+  });
+}
+$('#emoji-toggle').addEventListener('click', () => { $('#emoji-panel').classList.toggle('hidden'); renderEmoji(); });
+$('#emoji-tabs').addEventListener('click', e => { if (e.target.dataset.cat) { category = e.target.dataset.cat; renderEmoji(); } });
+$('#emoji-search').addEventListener('input', renderEmoji);
+document.addEventListener('click', e => { if (!e.target.closest('.emoji-box')) $('#emoji-panel').classList.add('hidden'); });
+renderBoard();

@@ -4,7 +4,6 @@
 2. **1fr vs 100%:** 1fr is a fraction of leftover grid space after fixed tracks and gaps; 100% is the full container size and can overflow when gaps/padding are added.
 3. **auto-fit vs fixed columns:** auto-fit calculates how many tracks fit the available width; a fixed count always creates the same number.
 
-## My implementation notes
-- Responsive column behaviour:
-- What dense packing changed:
-- Testing performed:
+## Implementation notes
+
+A Northstar dashboard and responsive photo gallery using CSS Grid.

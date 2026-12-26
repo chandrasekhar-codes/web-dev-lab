@@ -1,3 +1,7 @@
-# Practical 4 — Output evidence
+# Practical 4 output evidence
 
-Save real hover/entrance animation evidence and screenshots at 360px, 768px and 1280px here.
+The project files are available in the parent folder. HTML local references and
+JavaScript syntax were checked locally. Browser screenshots are still pending.
+
+Run the project and capture the views requested in `TASKS.md`. Record actual
+browser observations and any network timings in `NOTES.md` when available.

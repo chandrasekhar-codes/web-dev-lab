@@ -4,6 +4,8 @@
 2. **flex: 1 1 260px:** flex-grow: 1, flex-shrink: 1 and flex-basis: 260px.
 3. **Flexbox vs Grid:** Flexbox is suited to one-dimensional rows/columns; Grid is suited to layouts controlled in two dimensions.
 
-## My implementation notes
-- Column breakpoints observed:
-- Testing performed:
+## Implementation notes
+
+A responsive Orbit product landing page using Flexbox.
+
+The feature cards use a 260px flex basis and wrap as space runs out. The available content width and 18px gaps determine the column changes. Exact viewport breakpoints depend on the page padding.

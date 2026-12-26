@@ -1,3 +1,11 @@
-# Practical 2 — Output evidence
+# Practical 2 output evidence
 
-Save genuine screenshots at 1200px, 768px and 375px wide here. Do not submit this reminder as a screenshot.
+The project files are available in the parent folder. HTML local references and
+JavaScript syntax were checked locally. Browser screenshots are still pending.
+
+Run the project and capture the views requested in `TASKS.md`. Record actual
+browser observations and any network timings in `NOTES.md` when available.
+
+## Preliminary browser observation
+
+Landing page preview opened in the browser.

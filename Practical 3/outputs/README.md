@@ -1,3 +1,7 @@
-# Practical 3 — Output evidence
+# Practical 3 output evidence
 
-Save actual gallery and dashboard screenshots at desktop and phone widths here.
+The project files are available in the parent folder. HTML local references and
+JavaScript syntax were checked locally. Browser screenshots are still pending.
+
+Run the project and capture the views requested in `TASKS.md`. Record actual
+browser observations and any network timings in `NOTES.md` when available.

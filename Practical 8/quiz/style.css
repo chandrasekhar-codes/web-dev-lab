@@ -1,0 +1,172 @@
+:root {
+  font-family:Arial,sans-serif;
+  color:#202b43;
+  background:#f1f3fa;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+.quiz-shell {
+  width:min(100%,620px);
+}
+.panel {
+  background:white;
+  border-radius:22px;
+  padding:32px;
+  box-shadow:0 20px 60px #1b284018;
+}
+.hidden {
+  display:none!important;
+}
+.tag {
+  font-size:.72rem;
+  letter-spacing:.15em;
+  color:#7565d8;
+  font-weight:bold;
+}
+h1 {
+  font-size:2.5rem;
+  margin:8px 0;
+}
+button {
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  background:#7565d8;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+input {
+  padding:12px;
+  border:1px solid #dce0e9;
+  border-radius:10px;
+  font:inherit;
+}
+.quiz-top {
+  display:flex;
+  justify-content:space-between;
+}
+.time-track {
+  height:8px;
+  background:#ececf4;
+  border-radius:9px;
+  margin:14px 0 28px;
+  overflow:hidden;
+}
+#time-bar {
+  height:100%;
+  width:100%;
+  background:#7565d8;
+  transition:width .3s;
+}
+.options {
+  display:grid;
+  gap:10px;
+}
+.option {
+  background:#f2f3f8;
+  color:#26314a;
+  text-align:left;
+}
+.option.correct {
+  background:#c9f2df;
+  color:#14613d;
+}
+.option.wrong {
+  background:#ffe0df;
+  color:#a12f36;
+}
+.hint {
+  color:#8a92a3;
+  font-size:.85rem;
+}
+#save-score {
+  display:flex;
+  gap:8px;
+}
+#save-score input {
+  flex:1;
+  min-width:0;
+}
+#leaderboard {
+  padding-left:24px;
+}
+#leaderboard li {
+  padding:7px;
+}
+.mine {
+  background:#f0efff;
+  border-radius:7px;
+}
+.emoji-box {
+  margin-top:14px;
+  position:relative;
+}
+.emoji-box>button {
+  background:#fff;
+  color:#6253c4;
+  border:1px solid #e0def7;
+}
+#emoji-panel {
+  position:absolute;
+  bottom:48px;
+  left:0;
+  width:100%;
+  padding:14px;
+  background:white;
+  border-radius:14px;
+  box-shadow:0 10px 35px #0002;
+}
+#emoji-search {
+  width:100%;
+}
+#emoji-tabs {
+  display:flex;
+  gap:6px;
+  margin:10px 0;
+}
+#emoji-tabs button {
+  padding:7px 10px;
+  font-size:.8rem;
+}
+#emoji-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+#emoji-list button {
+  padding:7px;
+  background:#f3f3f8;
+  font-size:1.3rem;
+}
+@media(max-width:480px) {
+  .panel {
+    padding:23px;
+  }
+  h1 {
+    font-size:2rem;
+  }
+  #save-score {
+    flex-direction:column;
+  }
+}
+.current-player {
+  font-weight:bold;
+  background:#e3f2df;
+}
+select {
+  padding:8px;
+  border-radius:8px;
+}
+#start-screen label {
+  display:block;
+  margin:12px 0;
+}

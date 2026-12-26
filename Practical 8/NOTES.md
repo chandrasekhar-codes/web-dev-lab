@@ -7,14 +7,13 @@
 ## Workbook discussion table
 | Question | Your answer |
 |---|---|
-| About how much can one site store? | |
-| What type of data can be stored directly? | |
-| How long does the data last? | |
-| Is it synchronous or asynchronous, and why does that matter? | |
+| About how much can one site store? | Limits vary by browser; commonly around 5 MiB per origin for localStorage. |
+| What type of data can be stored directly? | Strings. Serialize objects and arrays as JSON. |
+| How long does the data last? | Until cleared by the user or browser, or removed by the application. |
+| Is it synchronous or asynchronous, and why does that matter? | Synchronous calls can block the main thread, especially with large values. |
 | Is it safe for passwords or login tokens? Why or why not? | |
-| How is sessionStorage different? | |
+| How is sessionStorage different? | It is scoped to a tab and normally lasts for that tab’s session. |
 
-## My implementation notes
-- Storage keys and versions:
-- Cross-tab test:
-- Weather cache test:
+## Implementation notes
+
+Versioned keys store tasks, quiz scores, theme, weather cache and habits. Storage events refresh shared data across tabs. The tab that writes a value already has the new state, so the browser sends the storage event to other documents sharing that storage area.
